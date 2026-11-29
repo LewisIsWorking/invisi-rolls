@@ -79,5 +79,5 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   against module.json and package.json.
 - [x] Guard the built dist contains the files module.json declares (esmodules and
   styles), so a build output rename cannot ship a broken install.
-- [ ] Add a lightweight CI guard that validates docs/upstream.json shape and the
+- [x] Add a lightweight CI guard that validates docs/upstream.json shape and the
   upstream-watch script on pull requests.
