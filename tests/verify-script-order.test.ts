@@ -6,7 +6,7 @@ const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Recor
 describe('verify script order', () => {
   it('runs lint, typecheck, coverage, build and build:lib in order', () => {
     expect(pkg.scripts['verify']).toBe(
-      'npm run lint:prose && npm run typecheck && npm run test:coverage && npm run build && npm run build:lib',
+      'npm run lint:prose && npm run typecheck && npm run test:coverage && npm run build && node scripts/check-dist.ts && npm run build:lib',
     );
   });
 });
