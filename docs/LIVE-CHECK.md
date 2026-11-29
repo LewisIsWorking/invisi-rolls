@@ -4,6 +4,20 @@
 marker reaches a player's browser. It needs a throwaway Foundry v14 instance; never point it at a
 real game (it creates users and enables the module).
 
+## Latest verified run
+
+2026-11-28: C99 and C98 are green on Foundry 14.370, PF2e 8.7.1 and SF2e 1.7.1 with
+Invisi-Rolls 0.4.6 and Creature Template Applier 0.8.3. CTA passed 345/345 on each world;
+Invisi passed 27/27, 13/13 and 5/5 on each world. Foundry 14.371, PF2e 8.7.2 and SF2e 1.7.2
+are now detected upstream, but the VPS update is pending Lewis before that stack can be checked.
+
+## After a green run
+
+Set `docs/upstream.json` to the Foundry, PF2e and SF2e versions the run used, and its date, in the
+same PR as the log. The daily `upstream-watch.yml` workflow compares that baseline with
+foundryvtt.com and the systems' release tags; while it lags behind a check that has already been
+done, the workflow keeps opening an issue asking for one.
+
 ## A throwaway instance
 
 1. Make a data directory with `Config/` and `Data/{systems,modules,worlds}/`.
