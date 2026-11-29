@@ -35,7 +35,7 @@
     "check:live": "node scripts/live-check.ts",
     "check:live:pf2e": "node scripts/live-check-pf2e.ts",
     "check:live:dsn": "node scripts/live-check-dsn.ts",
-    "verify": "npm run lint:prose && npm run typecheck && npm run test:coverage && npm run build && npm run build:lib",
+    "verify": "npm run lint:prose && npm run typecheck && npm run test:coverage && npm run build && node scripts/check-dist.ts && npm run build:lib",
     "changeset": "changeset",
     "changeset:version": "changeset version",
     "changeset:tag": "changeset tag",
