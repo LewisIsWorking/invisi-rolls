@@ -48,12 +48,12 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   opencode/modules/readme-install-guard ready; tick when its PR merges).
 - [ ] Workflow jobs time out instead of hanging for hours (local branch
   opencode/modules/workflow-timeouts ready; tick when its PR merges).
-- [ ] Unit-cover the GM-local message lifecycle (local branch
+- [x] Unit-cover the GM-local message lifecycle (local branch
   opencode/modules/localmsg-tests ready; tick when its PR merges).
-- [ ] Guard module.json against a wrong repository, a manifest or download
+- [x] Guard module.json against a wrong repository, a manifest or download
   URL off releases/latest, or a dropped socket flag (local branch
   opencode/modules/manifest-guard ready; tick when its PR merges).
-- [ ] Test the release stamp that rewrites version, manifest and download, so
+- [x] Test the release stamp that rewrites version, manifest and download, so
   a stray tag or a missing VERSION cannot ship (local branch
   opencode/modules/stamp-tests ready; tick when its PR merges).
 - [ ] Guard the packaging step: stamped before zipped, zip carries dist and
@@ -62,7 +62,7 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [ ] Prove the em-dash guard still catches escapes, so a narrowed escape or
   skip list cannot pass CI (local branch opencode/modules/emdash-guard-tests
   ready; tick when its PR merges).
-- [ ] Notice a new Foundry, PF2e or SF2e release without a person looking: a
+- [x] Notice a new Foundry, PF2e or SF2e release without a person looking: a
   daily workflow compares them with docs/upstream.json and opens one issue
   (local branch opencode/modules/upstream-watch ready; tick when its PR
   merges).
