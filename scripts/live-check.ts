@@ -12,6 +12,7 @@
  * checks, on the system's own socket and flag scope.
  */
 import { chromium, type Browser, type Page } from 'playwright';
+import { summarizeLiveCheck, type LiveCheckResult } from '../src/live-check-result.ts';
 
 const URL = process.env['FOUNDRY_URL'] ?? 'http://localhost:30077';
 const PASSWORD = process.env['FOUNDRY_PASSWORD'] ?? '';
@@ -93,7 +94,7 @@ const ready = (c: Client) => c.page.waitForFunction(() => (globalThis as any).ga
 const SECRET = /MARK_(GM|PLAYER|SELECTOR)_INVISI|MARK_LATE_HOOK/;
 const leaks = (text: string) => SECRET.test(text);
 
-const results: [string, boolean][] = [];
+const results: LiveCheckResult[] = [];
 const check = (name: string, ok: boolean, detail = '') => {
   results.push([name, ok]);
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`);
@@ -315,6 +316,6 @@ try {
   await browser.close();
 }
 
-const failed = results.filter(([, ok]) => !ok);
-console.log(`\n${results.length - failed.length}/${results.length} passed`);
-process.exit(failed.length > 0 ? 1 : 0);
+const summary = summarizeLiveCheck(results);
+console.log(`\n${summary.passed}/${summary.total} passed`);
+process.exitCode = summary.exitCode;

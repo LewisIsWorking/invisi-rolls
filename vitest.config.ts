@@ -9,7 +9,7 @@ export default defineConfig({
       reporter: ['text'],
       // main.ts and start.ts are the Foundry lifecycle boundary and are covered by the live
       // check, not by unit tests. routing, history and local-message run without a client.
-      include: ['src/routing.ts', 'src/history.ts', 'src/local-message.ts', 'src/publish.ts', 'src/verified.ts'],
+      include: ['src/routing.ts', 'src/history.ts', 'src/local-message.ts', 'src/publish.ts', 'src/verified.ts', 'src/live-check-result.ts'],
       thresholds: { statements: 100, branches: 100, functions: 100, lines: 100 },
     },
   },

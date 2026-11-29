@@ -90,3 +90,5 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   docs/upstream.json (foundry/pf2e/sf2e/checked/note) with validation tests.
 - [ ] Guard CI and release workflows use the same Node major version and run
   npm ci before build/test steps.
+- [x] Guard all three live-check scripts exit non-zero when any check fails or
+  no checks ran, so an empty or red C99/C98 run cannot be recorded as green.
