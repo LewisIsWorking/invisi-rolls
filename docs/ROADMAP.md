@@ -77,7 +77,7 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   styles, socket, compatibility), so metadata drift cannot ship.
 - [x] Guard README install/manifest URLs, badge targets and repo links stay current
   against module.json and package.json.
-- [ ] Guard the built dist contains the files module.json declares (esmodules and
+- [x] Guard the built dist contains the files module.json declares (esmodules and
   styles), so a build output rename cannot ship a broken install.
 - [ ] Add a lightweight CI guard that validates docs/upstream.json shape and the
   upstream-watch script on pull requests.
