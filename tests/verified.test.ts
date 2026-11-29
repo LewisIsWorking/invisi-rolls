@@ -36,6 +36,11 @@ describe('latestStableBuild', () => {
 
     expect(latestStableBuild(builds, '13')).toBeNull();
   });
+
+  it('ignores a release tag with no pending title', () => {
+    const html = '<span class="release-tag stable">stable</span>' + page([{ version: '14.370', channel: 'stable' }]);
+    expect(stableBuilds(html)).toEqual(['14.370']);
+  });
 });
 
 describe('shouldBump', () => {

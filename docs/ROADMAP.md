@@ -56,20 +56,28 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [x] Test the release stamp that rewrites version, manifest and download, so
   a stray tag or a missing VERSION cannot ship (local branch
   opencode/modules/stamp-tests ready; tick when its PR merges).
-- [ ] Guard the packaging step: stamped before zipped, zip carries dist and
+- [x] Guard the packaging step: stamped before zipped, zip carries dist and
   lang, a re-run overwrites (local branch
   opencode/modules/release-workflow-tests ready; tick when its PR merges).
-- [ ] Prove the em-dash guard still catches escapes, so a narrowed escape or
+- [x] Prove the em-dash guard still catches escapes, so a narrowed escape or
   skip list cannot pass CI (local branch opencode/modules/emdash-guard-tests
   ready; tick when its PR merges).
 - [x] Notice a new Foundry, PF2e or SF2e release without a person looking: a
   daily workflow compares them with docs/upstream.json and opens one issue
   (local branch opencode/modules/upstream-watch ready; tick when its PR
   merges).
-- [ ] Guard the verified-foundry bump's build selection, so a regex or sort
+- [x] Guard the verified-foundry bump's build selection, so a regex or sort
   change cannot ship a stale or wrong-major badge (local branch
   opencode/modules/verified-bump-tests ready; tick when its PR merges).
-- [ ] Guard the foundryvtt publish step's release body and install URLs, so a
+- [x] Guard the foundryvtt publish step's release body and install URLs, so a
   wrong tag, a missing compatibility field or a URL pointing at another repo
   cannot ship unnoticed (local branch opencode/modules/publish-tests ready;
   tick when its PR merges).
+- [x] Guard package.json and module.json stay consistent (id, version, esmodules,
+  styles, socket, compatibility), so metadata drift cannot ship.
+- [x] Guard README install/manifest URLs, badge targets and repo links stay current
+  against module.json and package.json.
+- [ ] Guard the built dist contains the files module.json declares (esmodules and
+  styles), so a build output rename cannot ship a broken install.
+- [ ] Add a lightweight CI guard that validates docs/upstream.json shape and the
+  upstream-watch script on pull requests.
