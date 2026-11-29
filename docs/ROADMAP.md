@@ -84,8 +84,6 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
 - [ ] Guard the upstream-watch workflow shape (schedule/dispatch, check-upstream
   script, one-issue policy, close-on-catchup, permissions), so a workflow edit
   cannot silently disable the watch.
-  script, one-issue policy, close-on-catchup, permissions), so a workflow edit
-  cannot silently disable the watch.
 - [ ] Guard package.json verify runs lint, typecheck, coverage, build, dist-file
   check and build:lib in order, so a script reorder cannot skip a gate.
 - [ ] Add a small helper script to record a green live-check stack in
