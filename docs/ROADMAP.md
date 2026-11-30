@@ -113,3 +113,10 @@ ecord:live-check command,
 - [x] Guard `scripts/check-upstream.ts` is the command behind
   `check:upstream` and reads `docs/upstream.json`, so the watch cannot drift
   from its baseline file.
+- [x] Guard `docs/LIVE-CHECK.md` documents `check:live:pf2e` and
+  `check:live:dsn`, so the live-check command surface cannot drift from the
+  docs.
+- [x] Guard every GitHub workflow job declares `timeout-minutes`, so a stuck
+  job cannot hang CI indefinitely.
+- [x] Guard README links to `docs/LIVE-CHECK.md` for the live-check flow, so
+  the documented check entry point cannot drift.
