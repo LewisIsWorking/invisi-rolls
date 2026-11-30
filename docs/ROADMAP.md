@@ -81,14 +81,14 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   styles), so a build output rename cannot ship a broken install.
 - [x] Add a lightweight CI guard that validates docs/upstream.json shape and the
   upstream-watch script on pull requests.
-- [ ] Guard the upstream-watch workflow shape (schedule/dispatch, check-upstream
+- [x] Guard the upstream-watch workflow shape (schedule/dispatch, check-upstream
   script, one-issue policy, close-on-catchup, permissions), so a workflow edit
   cannot silently disable the watch.
-- [ ] Guard package.json verify runs lint, typecheck, coverage, build, dist-file
+- [x] Guard package.json verify runs lint, typecheck, coverage, build, dist-file
   check and build:lib in order, so a script reorder cannot skip a gate.
-- [ ] Add a small helper script to record a green live-check stack in
+- [x] Add a small helper script to record a green live-check stack in
   docs/upstream.json (foundry/pf2e/sf2e/checked/note) with validation tests.
-- [ ] Guard CI and release workflows use the same Node major version and run
+- [x] Guard CI and release workflows use the same Node major version and run
   npm ci before build/test steps.
 - [x] Guard all three live-check scripts exit non-zero when any check fails or
   no checks ran, so an empty or red C99/C98 run cannot be recorded as green.
