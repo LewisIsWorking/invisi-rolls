@@ -126,3 +126,6 @@ ecord:live-check command,
   file.
 - [x] Guard `.gitignore` ignores `node_modules/`, `dist/` and `coverage/`, so
   generated files cannot be committed by accident.
+- [x] Print the Foundry, PF2e and SF2e versions a live-check world really ran, with
+  the `record:live-check` command already filled in, so the baseline cannot be
+  recorded from memory with the wrong stack (delivered on this branch).

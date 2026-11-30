@@ -13,6 +13,7 @@
  */
 import { chromium, type Browser, type Page } from 'playwright';
 import { summarizeLiveCheck, type LiveCheckResult } from '../src/live-check-result.ts';
+import { stackReport } from '../src/live-check-record.ts';
 
 const URL = process.env['FOUNDRY_URL'] ?? 'http://localhost:30077';
 const PASSWORD = process.env['FOUNDRY_PASSWORD'] ?? '';
@@ -103,6 +104,10 @@ const check = (name: string, ok: boolean, detail = '') => {
 const browser = await chromium.launch();
 try {
   const gm = await join(browser, GM);
+  console.log(stackReport(await gm.page.evaluate(() => {
+    const g = (globalThis as any).game;
+    return { foundry: g?.version, system: g?.system?.id, systemVersion: g?.system?.version };
+  })));
   const needsReload = await gm.page.evaluate(async ([embedded, gm2, player, other]) => {
     const g = (globalThis as any).game;
     for (const [name, role] of [[player, 1], [other, 1], [gm2, 4]] as const) {
