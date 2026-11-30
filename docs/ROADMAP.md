@@ -97,7 +97,7 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   lands, so the green-run recorder command cannot drift from the script.
 - [ ] Guard README and LIVE-CHECK.md document the `record:live-check` command,
   so the green-run recording workflow cannot drift from the script.
-- [ ] Guard all three live-check scripts import `summarizeLiveCheck` and exit
+- [x] Guard all three live-check scripts import `summarizeLiveCheck` and exit
   through `summary.exitCode`, so a script edit cannot bypass the red-run guard.
 - [ ] Guard `docs/upstream.json` is a valid checked baseline with an ISO
   `checked` date and foundry/pf2e/sf2e versions, so a malformed manual edit
