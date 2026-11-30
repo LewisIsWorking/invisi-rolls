@@ -90,10 +90,11 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   docs/upstream.json (foundry/pf2e/sf2e/checked/note) with validation tests.
 - [ ] Guard CI and release workflows use the same Node major version and run
   npm ci before build/test steps.
-
-- [x] Guard package.json exposes the documented check and record scripts
-  (check:upstream, ecord:live-check, check:live, check:live:pf2e,
-  check:live:dsn), so a script rename cannot strand the workflow.
+- [x] Guard package.json exposes the documented check scripts
+  (`check:upstream`, `check:live`, `check:live:pf2e`, `check:live:dsn`), so a script
+  rename cannot strand the workflow.
+- [ ] Guard package.json exposes the `record:live-check` script once PR #39
+  lands, so the green-run recorder command cannot drift from the script.
 - [ ] Guard README and LIVE-CHECK.md document the `record:live-check` command,
   so the green-run recording workflow cannot drift from the script.
 - [ ] Guard all three live-check scripts import `summarizeLiveCheck` and exit

@@ -5,7 +5,7 @@
   "changes": [
     {
       "category": "Quality",
-      "description": "Guard package.json exposes the documented check and record scripts so workflow commands cannot drift unnoticed."
+      "description": "Guard package.json exposes the documented check scripts so workflow commands cannot drift unnoticed."
     }
   ]
 }
