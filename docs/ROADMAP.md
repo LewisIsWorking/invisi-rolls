@@ -104,3 +104,12 @@ ecord:live-check command,
 - [x] Guard docs/upstream.json is a valid checked baseline with an ISO
   checked date and foundry/pf2e/sf2e versions, so a malformed manual edit
   cannot hide upstream drift.
+- [x] Guard README documents the `check:upstream` and `check:live` commands,
+  so the live-check workflow cannot drift from the documented commands.
+- [ ] Guard `.changeset/config.json` keeps `baseBranch` `main` and the
+  GitHub changelog repo, so releases cannot publish from the wrong branch.
+- [ ] Guard `package.json` `prepack` runs `build:lib`, so a packed library
+  cannot ship stale dist output.
+- [ ] Guard `scripts/check-upstream.ts` is the command behind
+  `check:upstream` and reads `docs/upstream.json`, so the watch cannot drift
+  from its baseline file.
