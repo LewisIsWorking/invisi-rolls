@@ -92,3 +92,13 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   npm ci before build/test steps.
 - [x] Guard all three live-check scripts exit non-zero when any check fails or
   no checks ran, so an empty or red C99/C98 run cannot be recorded as green.
+- [ ] Guard package.json exposes the documented check and record scripts
+  (`check:upstream`, `record:live-check`, `check:live`, `check:live:pf2e`,
+  `check:live:dsn`), so a script rename cannot strand the workflow.
+- [ ] Guard README and LIVE-CHECK.md document the `record:live-check` command,
+  so the green-run recording workflow cannot drift from the script.
+- [ ] Guard all three live-check scripts import `summarizeLiveCheck` and exit
+  through `summary.exitCode`, so a script edit cannot bypass the red-run guard.
+- [ ] Guard `docs/upstream.json` is a valid checked baseline with an ISO
+  `checked` date and foundry/pf2e/sf2e versions, so a malformed manual edit
+  cannot hide upstream drift.
