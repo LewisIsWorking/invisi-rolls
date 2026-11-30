@@ -129,3 +129,12 @@ ecord:live-check command,
 - [x] Print the Foundry, PF2e and SF2e versions a live-check world really ran, with
   the `record:live-check` command already filled in, so the baseline cannot be
   recorded from memory with the wrong stack (delivered on this branch).
+
+- [x] Guard `module.json` `compatibility.minimum` equals `compatibility.maximum`,
+  so a manifest cannot advertise a cross-major Foundry range.
+- [x] Guard `docs/LIVE-CHECK.md` latest-verified Foundry/PF2e/SF2e versions and
+  date agree with `docs/upstream.json`, so the docs cannot drift from the
+  checked baseline.
+- [x] Guard `module.json` `compatibility.verified` is not older than the last
+  live-checked Foundry version in `docs/upstream.json`, so the compatibility
+  badge cannot move backwards.
