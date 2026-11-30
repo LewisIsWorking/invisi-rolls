@@ -1,0 +1,11 @@
+{
+  "title": "Script surface guards",
+  "summary": "No user-visible change; release checks now guard the documented package scripts for upstream and live-check workflows.",
+  "bumpType": "Patch",
+  "changes": [
+    {
+      "category": "Quality",
+      "description": "Guard package.json exposes the documented check and record scripts so workflow commands cannot drift unnoticed."
+    }
+  ]
+}
