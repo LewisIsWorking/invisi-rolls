@@ -120,3 +120,9 @@ ecord:live-check command,
   job cannot hang CI indefinitely.
 - [x] Guard README links to `docs/LIVE-CHECK.md` for the live-check flow, so
   the documented check entry point cannot drift.
+- [x] Guard `docs/PACKAGE-LISTING.md` exists and links to the foundryvtt.com
+  package page, so the live listing record cannot disappear silently.
+- [x] Guard `LICENSE` exists, so the module cannot ship without its license
+  file.
+- [x] Guard `.gitignore` ignores `node_modules/`, `dist/` and `coverage/`, so
+  generated files cannot be committed by accident.
