@@ -115,6 +115,7 @@ npm install
 npm run verify       # prose guard, typecheck, unit tests at 100% coverage, module + library builds
 npm run check:live   # the real proof, against a running Foundry: see docs/LIVE-CHECK.md
 npm run check:upstream # has Foundry, PF2e or SF2e moved since the last live check (docs/upstream.json)?
+npm run record:live-check # after a green C99/C98 run, validate and record the stack (see docs/LIVE-CHECK.md)
 ```
 
 MIT licensed. Issues and pull requests welcome.

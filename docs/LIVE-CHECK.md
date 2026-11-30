@@ -13,10 +13,18 @@ are now detected upstream, but the VPS update is pending Lewis before that stack
 
 ## After a green run
 
-Set `docs/upstream.json` to the Foundry, PF2e and SF2e versions the run used, and its date, in the
-same PR as the log. The daily `upstream-watch.yml` workflow compares that baseline with
-foundryvtt.com and the systems' release tags; while it lags behind a check that has already been
-done, the workflow keeps opening an issue asking for one.
+Record the Foundry, PF2e and SF2e versions the run used in the same PR as the log. The helper
+validates the versions, date and note before replacing the last known-good baseline:
+
+```sh
+FOUNDRY_VERSION=14.371 PF2E_VERSION=8.7.2 SF2E_VERSION=1.7.2 \
+  NOTE="C99 and C98 green with the release candidate." npm run record:live-check
+```
+
+`CHECKED` defaults to today's UTC date; set it explicitly when recording an earlier run. The daily
+`upstream-watch.yml` workflow compares `docs/upstream.json` with foundryvtt.com and the systems'
+release tags; while it lags behind a check that has already been done, the workflow keeps opening
+an issue asking for one.
 
 ## A throwaway instance
 

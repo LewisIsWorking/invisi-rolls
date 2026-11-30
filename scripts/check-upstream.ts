@@ -39,9 +39,10 @@ if (!page.ok) {
         } else {
           console.log('Upstream moved past the last live check:\n');
           for (const step of steps) console.log(`  ${step.name}: ${step.was} -> ${step.now}`);
-          console.log('\nRun both worlds, then update docs/upstream.json in the same PR as the log:\n');
+          console.log('\nRun both worlds, then record the green stack in the same PR as the log:\n');
           console.log('  W=c99 DSN=1 bash ~/.claude/scripts/foundry-c99-live/run-c99.sh');
           console.log('  W=c98 DSN=1 bash ~/.claude/scripts/foundry-c99-live/run-c99.sh');
+          console.log(`  FOUNDRY_VERSION=${foundry} PF2E_VERSION=${pf2e} SF2E_VERSION=${sf2e} NOTE="C99 and C98 green." npm run record:live-check`);
           process.exitCode = 1;
         }
       }
