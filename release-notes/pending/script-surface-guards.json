@@ -10,6 +10,10 @@
     {
       "category": "Quality",
       "description": "Guard live-check scripts keep importing summarizeLiveCheck and setting process.exitCode, so a script edit cannot bypass the red-run guard."
+    },
+    {
+      "category": "Quality",
+      "description": "Guard docs/upstream.json remains a valid checked baseline, so a malformed manual edit cannot hide upstream drift."
     }
   ]
 }
