@@ -8,6 +8,7 @@
  */
 import { chromium, type Browser, type Page } from 'playwright';
 import { summarizeLiveCheck, type LiveCheckResult } from '../src/live-check-result.ts';
+import { stackReport } from '../src/live-check-record.ts';
 
 const URL = process.env['FOUNDRY_URL'] ?? 'http://localhost:30077';
 const PASSWORD = process.env['FOUNDRY_PASSWORD'] ?? '';
@@ -89,6 +90,10 @@ try {
     await gm.context().close();
     gm = await join(browser, GM);
   }
+  console.log(stackReport(await gm.evaluate(() => {
+    const g = (globalThis as any).game;
+    return { foundry: g?.version, system: g?.system?.id, systemVersion: g?.system?.version };
+  })));
   check('Dice So Nice and Invisi-Rolls are active', await gm.evaluate(() => {
     const g = (globalThis as any).game;
     return g.modules.get('dice-so-nice')?.active === true && g.modules.get('invisi-rolls')?.active === true && !!g.dice3d;

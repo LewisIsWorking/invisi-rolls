@@ -92,13 +92,40 @@ Owner: Foundry Modules (Invisi-Rolls and Templates)
   npm ci before build/test steps.
 - [x] Guard all three live-check scripts exit non-zero when any check fails or
   no checks ran, so an empty or red C99/C98 run cannot be recorded as green.
-- [ ] Guard package.json exposes the documented check and record scripts
-  (`check:upstream`, `record:live-check`, `check:live`, `check:live:pf2e`,
-  `check:live:dsn`), so a script rename cannot strand the workflow.
-- [ ] Guard README and LIVE-CHECK.md document the `record:live-check` command,
+- [x] Guard package.json exposes the documented check and record scripts
+  (check:upstream, 
+ecord:live-check, check:live, check:live:pf2e,
+  check:live:dsn), so a script rename cannot strand the workflow.
+- [x] Guard README and LIVE-CHECK.md document the `record:live-check` command,
+ecord:live-check command,
   so the green-run recording workflow cannot drift from the script.
-- [ ] Guard all three live-check scripts import `summarizeLiveCheck` and exit
-  through `summary.exitCode`, so a script edit cannot bypass the red-run guard.
-- [ ] Guard `docs/upstream.json` is a valid checked baseline with an ISO
-  `checked` date and foundry/pf2e/sf2e versions, so a malformed manual edit
+- [x] Guard all three live-check scripts import summarizeLiveCheck and exit
+  through summary.exitCode, so a script edit cannot bypass the red-run guard.
+- [x] Guard docs/upstream.json is a valid checked baseline with an ISO
+  checked date and foundry/pf2e/sf2e versions, so a malformed manual edit
   cannot hide upstream drift.
+- [x] Guard README documents the `check:upstream` and `check:live` commands,
+  so the live-check workflow cannot drift from the documented commands.
+- [x] Guard `.changeset/config.json` keeps `baseBranch` `main` and the
+  GitHub changelog repo, so releases cannot publish from the wrong branch.
+- [x] Guard `package.json` `prepack` runs `build:lib`, so a packed library
+  cannot ship stale dist output.
+- [x] Guard `scripts/check-upstream.ts` is the command behind
+  `check:upstream` and reads `docs/upstream.json`, so the watch cannot drift
+  from its baseline file.
+- [x] Guard `docs/LIVE-CHECK.md` documents `check:live:pf2e` and
+  `check:live:dsn`, so the live-check command surface cannot drift from the
+  docs.
+- [x] Guard every GitHub workflow job declares `timeout-minutes`, so a stuck
+  job cannot hang CI indefinitely.
+- [x] Guard README links to `docs/LIVE-CHECK.md` for the live-check flow, so
+  the documented check entry point cannot drift.
+- [x] Guard `docs/PACKAGE-LISTING.md` exists and links to the foundryvtt.com
+  package page, so the live listing record cannot disappear silently.
+- [x] Guard `LICENSE` exists, so the module cannot ship without its license
+  file.
+- [x] Guard `.gitignore` ignores `node_modules/`, `dist/` and `coverage/`, so
+  generated files cannot be committed by accident.
+- [x] Print the Foundry, PF2e and SF2e versions a live-check world really ran, with
+  the `record:live-check` command already filled in, so the baseline cannot be
+  recorded from memory with the wrong stack (delivered on this branch).

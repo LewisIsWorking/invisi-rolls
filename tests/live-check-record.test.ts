@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { liveCheckProblems, mergeLiveCheckRecord, type LiveCheckRecord } from '../src/live-check-record.ts';
+import { liveCheckProblems, mergeLiveCheckRecord, stackReport, type LiveCheckRecord } from '../src/live-check-record.ts';
 
 const record: LiveCheckRecord = {
   foundry: '14.371',
@@ -69,5 +69,28 @@ describe('mergeLiveCheckRecord', () => {
     expect(() => mergeLiveCheckRecord({}, { ...record, foundry: '', note: '' }, today)).toThrow(
       'Invalid live-check record:\nfoundry must be a numeric dotted version (for example 14.371).\nnote must describe the green live check.',
     );
+  });
+});
+
+describe('stackReport', () => {
+  it('fills the PF2e version and leaves the SF2e world to report its own', () => {
+    const report = stackReport({ foundry: '14.371', system: 'pf2e', systemVersion: '8.7.2' });
+    expect(report).toContain('Live-check stack: Foundry 14.371, pf2e 8.7.2.');
+    expect(report).toContain('FOUNDRY_VERSION=14.371 PF2E_VERSION=8.7.2 SF2E_VERSION=<from the SF2e world> \\');
+  });
+
+  it('fills the SF2e version and leaves the PF2e world to report its own', () => {
+    const report = stackReport({ foundry: '14.371', system: 'sf2e', systemVersion: '1.7.2' });
+    expect(report).toContain('Live-check stack: Foundry 14.371, sf2e 1.7.2.');
+    expect(report).toContain('SF2E_VERSION=1.7.2');
+    expect(report).toContain('PF2E_VERSION=<from the PF2e world>');
+  });
+
+  it('says unknown when the world did not report versions', () => {
+    const report = stackReport({});
+    expect(report).toContain('Live-check stack: Foundry unknown, unknown unknown.');
+    expect(report).toContain('FOUNDRY_VERSION=unknown');
+    expect(report).toContain('PF2E_VERSION=<from the PF2e world>');
+    expect(report).toContain('SF2E_VERSION=<from the SF2e world>');
   });
 });

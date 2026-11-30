@@ -44,3 +44,29 @@ export function mergeLiveCheckRecord(current: unknown, record: LiveCheckRecord, 
   }
   return { ...current, ...record };
 }
+
+
+/** The versions one live-check world actually ran against. */
+export interface RunStack {
+  foundry?: string;
+  system?: string;
+  systemVersion?: string;
+}
+
+/**
+ * Prints the stack a live-check world really ran, plus the record command with the versions already
+ * filled in, so the baseline cannot be recorded from memory with the wrong numbers.
+ */
+export function stackReport(stack: RunStack): string {
+  const foundry = stack.foundry ?? 'unknown';
+  const system = stack.system ?? 'unknown';
+  const systemVersion = stack.systemVersion ?? 'unknown';
+  const pf2e = system === 'pf2e' ? systemVersion : '<from the PF2e world>';
+  const sf2e = system === 'sf2e' ? systemVersion : '<from the SF2e world>';
+  return [
+    `Live-check stack: Foundry ${foundry}, ${system} ${systemVersion}.`,
+    'Record it once every world is green, copying the versions from the world that reported them:',
+    `  FOUNDRY_VERSION=${foundry} PF2E_VERSION=${pf2e} SF2E_VERSION=${sf2e} \\`,
+    '    NOTE="<what the green run proved>" npm run record:live-check',
+  ].join('\n');
+}
