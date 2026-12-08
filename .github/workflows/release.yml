@@ -4,7 +4,14 @@ on:
   push:
     branches: [main]
   # Run by hand to (re)package the current version, e.g. after a failed attach.
+  # opencode-auto-merge.yml dispatches it with package=false after a merge (a GITHUB_TOKEN merge starts no push run):
+  # that run does exactly what a push does (changesets opens or updates Version Packages, or tags a merged one).
   workflow_dispatch:
+    inputs:
+      package:
+        description: Package, attach and publish the current version (what a run by hand always did)
+        type: boolean
+        default: true
 
 concurrency:
   group: release-${{ github.ref }}
@@ -45,7 +52,7 @@ jobs:
 
       # Packaged in the SAME job: a tag pushed with GITHUB_TOKEN triggers no other workflow.
       - name: Package and attach module.zip and module.json
-        if: steps.changesets.outputs.published == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.changesets.outputs.published == 'true' || (github.event_name == 'workflow_dispatch' && inputs.package)
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -66,7 +73,7 @@ jobs:
 
       # Lists the new version on foundryvtt.com. Fails loudly if the FOUNDRY_RELEASE_TOKEN secret is missing.
       - name: Publish the release to foundryvtt.com
-        if: (steps.changesets.outputs.published == 'true' || github.event_name == 'workflow_dispatch')
+        if: (steps.changesets.outputs.published == 'true' || (github.event_name == 'workflow_dispatch' && inputs.package))
         env:
           FOUNDRY_RELEASE_TOKEN: ${{ secrets.FOUNDRY_RELEASE_TOKEN }}
           REPO: ${{ github.repository }}
