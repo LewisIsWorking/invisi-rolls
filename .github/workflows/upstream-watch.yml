@@ -39,18 +39,19 @@ jobs:
           cat upstream.txt
           echo "status=$status" >> "$GITHUB_OUTPUT"
 
-      # One open issue is enough: a daily comment on an issue nobody has acted on is noise.
+      # One open issue, its body kept current.
       - name: Open an issue when a live check is owed
         if: steps.watch.outputs.status == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          open="$(gh issue list --state open --search 'Live check owed in:title' --json number --jq 'length')"
-          if [ "$open" != "0" ]; then
-            echo "An issue is already open; not opening another."
-            exit 0
+          number="$(gh issue list --state open --search 'Live check owed in:title' --json number --jq '.[0].number // ""')"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file upstream.txt
+            echo "Updated the open issue #$number with today's drift."
+          else
+            gh issue create --title 'Live check owed: upstream shipped a new release' --body-file upstream.txt
           fi
-          gh issue create --title 'Live check owed: upstream shipped a new release' --body-file upstream.txt
 
       - name: Fail when the watch could not read upstream
         if: steps.watch.outputs.status != '0' && steps.watch.outputs.status != '1'
