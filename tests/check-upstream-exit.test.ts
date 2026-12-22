@@ -66,7 +66,7 @@ describe('check-upstream exit codes', () => {
     const cwd = makeTempBaseline();
     const base = await startServer((url) => {
       if (url.startsWith('/releases')) {
-        return { body: '<html><a href="/releases/14.370">14.370</a><span>Stable</span></html>', headers: { 'content-type': 'text/html' } };
+        return { body: '<html><a title="Release 14.370 Update Notes"></a><span class="release-tag stable">Stable</span></html>', headers: { 'content-type': 'text/html' } };
       }
       return new Promise(() => {}); // hang forever
     });
@@ -78,13 +78,14 @@ describe('check-upstream exit codes', () => {
     });
     expect(Date.now() - start).toBeLessThan(5000);
     expect(result.status).toBe(2);
+    expect(result.stderr).toContain('Could not reach');
   }, 10000);
 
   it('exits 1 with the drift when upstream is newer', async () => {
     const cwd = makeTempBaseline();
     const base = await startServer((url) => {
       if (url.startsWith('/releases')) {
-        return { body: '<html><a href="/releases/14.372">14.372</a><span>Stable</span></html>', headers: { 'content-type': 'text/html' } };
+        return { body: '<html><a title="Release 14.372 Update Notes"></a><span class="release-tag stable">Stable</span></html>', headers: { 'content-type': 'text/html' } };
       }
       return { body: JSON.stringify([{ tag_name: 'pf2e-8.7.2' }, { tag_name: 'sf2e-1.7.2' }]), headers: { 'content-type': 'application/json' } };
     });
@@ -100,7 +101,7 @@ describe('check-upstream exit codes', () => {
     const cwd = makeTempBaseline();
     const base = await startServer((url) => {
       if (url.startsWith('/releases')) {
-        return { body: '<html><a href="/releases/14.370">14.370</a><span>Stable</span></html>', headers: { 'content-type': 'text/html' } };
+        return { body: '<html><a title="Release 14.370 Update Notes"></a><span class="release-tag stable">Stable</span></html>', headers: { 'content-type': 'text/html' } };
       }
       return { body: JSON.stringify([{ tag_name: 'pf2e-8.7.1' }, { tag_name: 'sf2e-1.7.1' }]), headers: { 'content-type': 'application/json' } };
     });
@@ -112,3 +113,4 @@ describe('check-upstream exit codes', () => {
     expect(result.stdout).toContain('Up to date');
   });
 });
+
