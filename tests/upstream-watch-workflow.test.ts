@@ -25,6 +25,16 @@ describe('upstream-watch workflow', () => {
     expect(workflow).toContain('docs/upstream.json now matches upstream, so the live check is done. Closing.');
   });
 
+  it('updates the open issue body instead of leaving it stale', () => {
+    expect(workflow).toContain('gh issue edit');
+    expect(workflow).toContain('--body-file upstream.txt');
+  });
+
+  it('still opens at most one issue', () => {
+    expect(workflow).toContain('gh issue create');
+    expect(workflow.match(/gh issue create/g)?.length).toBe(1);
+  });
+
   it('has the permissions the watch needs', () => {
     expect(workflow).toContain('contents: read');
     expect(workflow).toContain('issues: write');
