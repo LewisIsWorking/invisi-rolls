@@ -1,7 +1,16 @@
-/* A ghostly edge so a GM never mistakes a private card for one the table can see. */
+/*
+ * A ghostly edge so a GM never mistakes a private card for one the table can see.
+ *
+ * The tint sits ON TOP of the parchment, never instead of it. Every Invisi card is a whisper, and the
+ * whisper background in Foundry 14's dark theme let the canvas show through, so the tint was all the
+ * card had behind it: PF2e's dark header and flavour text (name, target, result) all but vanished on
+ * a dark map. The parchment path is relative to dist/ so it still resolves under a route prefix.
+ */
 .chat-message.invisi-roll {
   border: 1px dashed #7a5fc0;
-  background-image: linear-gradient(135deg, rgb(122 95 192 / 12%), transparent 60%);
+  background:
+    linear-gradient(135deg, rgb(122 95 192 / 18%), transparent 60%),
+    url("../../../ui/parchment.jpg") repeat;
 }
 
 .invisi-roll-badge {
