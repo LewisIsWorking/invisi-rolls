@@ -1,5 +1,19 @@
 # invisi-rolls
 
+## 0.4.7
+
+### Patch Changes
+
+- [#34](https://github.com/LewisIsWorking/invisi-rolls/pull/34) [`19e8e24`](https://github.com/LewisIsWorking/invisi-rolls/commit/19e8e244bf189842675f8135b6195a2c48eaf848) Thanks [@LewisIsWorking](https://github.com/LewisIsWorking)! - Failure-proof the daily Foundry check: the releases page fetch now times out after 30 s instead of hanging the workflow.
+
+- [#43](https://github.com/LewisIsWorking/invisi-rolls/pull/43) [`880a05b`](https://github.com/LewisIsWorking/invisi-rolls/commit/880a05b79e212e75cc1c6d0d08c923c418b7a4d7) Thanks [@LewisIsWorking](https://github.com/LewisIsWorking)! - CI now fails a pull request that changes the module without adding a changeset.
+
+- [#39](https://github.com/LewisIsWorking/invisi-rolls/pull/39) [`1b8cd55`](https://github.com/LewisIsWorking/invisi-rolls/commit/1b8cd55368b3c728088ee73f4ee572608173d419) Thanks [@LewisIsWorking](https://github.com/LewisIsWorking)! - Add release-check guards: the live checks exit non-zero when any check fails or none ran, `npm run record:live-check` validates and records a green stack in docs/upstream.json, and tests pin the upstream-watch workflow, the verify order and the workflows' Node/install order.
+
+- [#40](https://github.com/LewisIsWorking/invisi-rolls/pull/40) [`18b72c6`](https://github.com/LewisIsWorking/invisi-rolls/commit/18b72c6d4605938030c05e179adbc5c3b130a1e2) Thanks [@LewisIsWorking](https://github.com/LewisIsWorking)! - Guard the package script surface, live-check script exit wiring, upstream baseline shape, live-check documentation, repo hygiene files and workflow timeouts, and print the Foundry/PF2e/SF2e stack each live check ran with the `record:live-check` command filled in, so release checks cannot drift unnoticed.
+
+- [#42](https://github.com/LewisIsWorking/invisi-rolls/pull/42) [`2928ad3`](https://github.com/LewisIsWorking/invisi-rolls/commit/2928ad3a1d61c03095450f0380c19d5f038135ca) Thanks [@LewisIsWorking](https://github.com/LewisIsWorking)! - The upstream watch now exits with watch-failed status when foundryvtt.com or the releases API cannot be reached or times out, instead of reporting a live check as owed.
+
 ## 0.4.6
 
 ### Patch Changes
