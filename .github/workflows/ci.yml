@@ -15,12 +15,17 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
       - run: npm run verify
+      - name: A module change carries a changeset
+        if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
+        run: node scripts/check-changeset.ts
       # module.json names these files. If the build emits other names, Foundry loads nothing, silently.
       - name: Build output matches the manifest
         run: |
