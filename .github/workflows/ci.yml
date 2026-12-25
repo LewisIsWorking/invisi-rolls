@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Dispatched by opencode-auto-merge.yml after it merges: a GITHUB_TOKEN merge starts no push run.
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -17,7 +17,8 @@ const step = (name: string): string => {
   return workflow.slice(start, end === -1 ? workflow.length : end);
 };
 
-const PUBLISH_CONDITION = "(steps.changesets.outputs.published == 'true' || github.event_name == 'workflow_dispatch')";
+// A run by hand publishes only with package=true (its default); opencode-auto-merge.yml dispatches package=false.
+const PUBLISH_CONDITION = "(steps.changesets.outputs.published == 'true' || (github.event_name == 'workflow_dispatch' && inputs.package))";
 
 describe('release workflow publish step', () => {
   const publish = step('Publish the release to foundryvtt.com');
