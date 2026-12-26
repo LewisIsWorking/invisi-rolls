@@ -78,7 +78,9 @@ stages a scene with one NPC token, then:
 2. Clicks Apply Damage on an Invisi damage card and checks the token lost exactly that much.
 3. Writes a flag to the card, reloads the GM, and checks the card came back with the flag and its
    button still works.
-4. Checks the player received nothing.
+4. Reveals a card with a GM-only name and formula, and checks that neither is in any frame the player
+   received, that the GM still has both, and that Apply Damage works on the revealed card.
+5. Checks the player received nothing else.
 
 Two traps found while writing it: NPC tokens are unlinked, so damage lands on the TOKEN's actor and
 the world actor's HP never moves; and Foundry v14 needs Chromium 146 or newer (Playwright 1.62+).

@@ -246,6 +246,46 @@ try {
   const afterSecond = await hpBecomes(gm.page, actorId, afterFirst - 7);
   check('second Apply Damage took another 7 HP', afterSecond === afterFirst - 7, `${afterFirst} -> ${afterSecond}`);
 
+  // A blacked out Reveal: the card's name and formula are GM-only, so the player's browser must get the
+  // card and its total, and never those. The GM's Apply Damage must still use the real roll.
+  const framesBeforeReveal = player.frames.length;
+  const revealedId = await gm.page.evaluate(async () => {
+    const g = globalThis as any;
+    const DamageRoll = g.CONFIG.Dice.rolls.find((r: any) => r.name === 'DamageRoll');
+    const roll = await new DamageRoll('(1d1 + 8)[fire]', {}, { showBreakdown: false }).evaluate();
+    const seen = new Set(g.game.messages.contents.map((m: any) => m.id));
+    await roll.toMessage(
+      { flavor: '<h4 class="action"><span data-visibility="gm">MARK_BLACKOUT</span></h4>' },
+      { messageMode: 'invisi' },
+    );
+    const api = g.game.modules.get('invisi-rolls').api;
+    for (let i = 0; i < 40; i++) {
+      const m = g.game.messages.contents.find((x: any) => !seen.has(x.id));
+      if (m && api.isLocal(m)) {
+        await api.reveal(m);
+        return g.game.messages.contents.find((x: any) => x._source.flags['invisi-rolls']?.blackout)?.id ?? null;
+      }
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    return null;
+  });
+  await gm.page.waitForTimeout(5000);
+  const revealFrames = player.frames.slice(framesBeforeReveal);
+  check('the player received the blacked out card', !!revealedId && revealFrames.some((f) => f.includes(revealedId)));
+  check('no frame to the player holds the hidden name or formula', !revealFrames.some((f) => /MARK_BLACKOUT|1d1/.test(f)));
+  const drawn = (page: Page) =>
+    page.evaluate((id) => {
+      const card = document.querySelector(`#chat [data-message-id="${id}"]`);
+      return { text: card?.textContent ?? '', total: card?.querySelector('.dice-total')?.textContent?.trim() ?? '' };
+    }, revealedId);
+  const playerCard = await drawn(player.page);
+  check('the player sees the total and no hidden text', playerCard.total.startsWith('9') && !/MARK_BLACKOUT|1d1/.test(playerCard.text), JSON.stringify(playerCard));
+  const gmCard = await drawn(gm.page);
+  check('the GM card still holds the hidden name and formula', /MARK_BLACKOUT/.test(gmCard.text) && /1d1/.test(gmCard.text), JSON.stringify(gmCard));
+  check('Apply Damage button exists on the blacked out card', await clickApply(gm.page, '#chat li.chat-message.invisi-blackout'));
+  const afterReveal = await hpBecomes(gm.page, actorId, afterSecond - 9);
+  check('Apply Damage on the blacked out card took 9 HP', afterReveal === afterSecond - 9, `${afterSecond} -> ${afterReveal}`);
+
   // A secret check (the secret trait, as Recall Knowledge or Seek carry) with the setting at its
   // default: PF2e would send it as a core GM roll that reaches the player; it must be Invisi instead.
   const framesBefore = player.frames.length;

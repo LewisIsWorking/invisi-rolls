@@ -46,6 +46,26 @@ usual. If a button writes back to its card, the change stays in your browser too
 
 Rolls in the core modes are untouched.
 
+## Revealing a card
+
+**Reveal** on an Invisi card posts it to everyone. Whatever is GM-only on your copy (the parts PF2e
+shades grey, such as an NPC's modifiers, damage formula or DC, and what PF2e Workbench and PF2e
+Toolbelt hide) is replaced by black bars. The result, damage types and traits stay visible.
+
+- The hidden parts are **not in the message**, so players cannot dig them out of the console. The dice
+  and modifiers are gone too: the public roll holds only its totals.
+- You still have them: hover over a bar to read it. A screenshot of your own chat log is safe to share.
+- They live in your browser, like the Invisi cards. Other GMs connected at the time get them too. In
+  any other browser, a GM sees the plain black bars.
+- **All** posts the card with nothing blacked out. It appears only when there is something to hide.
+
+Apply Damage works on a revealed card. Yours uses the full original roll. A player's uses the totals by
+damage type, so rarer cases such as precision immunity are best applied by the GM.
+
+A spell card's save button keeps its DC in the message, because a player's browser needs it to roll.
+And a player can still look through an NPC's sheet data in the console, as in any Foundry world: the
+bars protect the card, not the actor.
+
 ## Player Invisi-Rolls
 
 A player can roll in Invisi mode too, for checks the player should not know the result of. The
