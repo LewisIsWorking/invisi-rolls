@@ -35,8 +35,18 @@ export interface InvisiApi {
   clearHistory(): void;
   /** Is this ChatMessage one of ours, held only in this browser? */
   isLocal(message: unknown): boolean;
-  /** GM only: post this Invisi card to everyone as a public message and drop the local copy. */
-  reveal(message: unknown): Promise<void>;
+  /**
+   * GM only: post this Invisi card to everyone as a public message and drop the local copy. Its GM-only
+   * parts are blacked out unless `full` is set.
+   */
+  reveal(message: unknown, options?: RevealOptions): Promise<void>;
+}
+
+export interface RevealOptions {
+  /** Post the GM-only parts too. */
+  full?: boolean;
+  /** The card as this GM sees it; drawn afresh when left out. */
+  card?: HTMLElement;
 }
 
 export function embedInvisiRolls(host: InvisiHost): InvisiApi | null {

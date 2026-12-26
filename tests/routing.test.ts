@@ -433,3 +433,13 @@ describe('revealPosted', () => {
     expect(revealPosted({ id: '' })).toBe(false);
   });
 });
+
+describe('a reveal payload with a blackout', () => {
+  const blackout = { _id: 'pub', timestamp: 1, bars: [], rolls: [], system: {}, sender: null };
+
+  it('carries the record to the other GMs, and is refused when the record is malformed', () => {
+    expect(isPayload(makeRevealPayload('a', blackout))).toBe(true);
+    expect(makeRevealPayload('a')).toEqual({ v: 1, type: 'reveal', id: 'a' });
+    expect(isPayload({ v: 1, type: 'reveal', id: 'a', blackout: { _id: 'pub' } })).toBe(false);
+  });
+});

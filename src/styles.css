@@ -26,3 +26,46 @@
 .invisi-roll-badge.invisi-roll-leaked {
   color: #c0392b;
 }
+
+/* "All" only does something different when the card shows a GM something players would not see. */
+.invisi-roll-reveal + .invisi-roll-reveal {
+  margin-left: 0;
+}
+
+.invisi-roll:not(.pf2e-toolbelt-anonymous-gm):not(:has([data-visibility='gm'])) .invisi-roll-reveal-full {
+  display: none;
+}
+
+/*
+ * A card revealed with its GM-only parts blacked out. Players' cards hold empty bars; a GM's card holds
+ * the hidden parts themselves, covered until hovered, so a GM's screenshot is safe to share as it is.
+ */
+.invisi-blackout .invisi-bar {
+  display: inline-block;
+  min-width: 9em;
+  border-radius: 1px;
+  background: #141414;
+  color: transparent;
+  user-select: none;
+}
+
+.invisi-blackout .invisi-bar-block {
+  display: block;
+}
+
+.invisi-blackout [data-visibility='gm']:not(:hover, [data-visibility='gm']:hover *) {
+  background: #141414 !important;
+  outline-color: #141414 !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+
+.invisi-blackout [data-visibility='gm']:not(:hover, [data-visibility='gm']:hover *) * {
+  visibility: hidden;
+}
+
+/* The dice under a closed roll take up no room, so they must not draw a stripe there. */
+.invisi-blackout .dice-roll:not(.expanded) .dice-tooltip[data-visibility='gm'] {
+  background: transparent !important;
+  outline-color: transparent !important;
+}

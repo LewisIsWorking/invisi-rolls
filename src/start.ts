@@ -13,6 +13,9 @@
  * and a flag scope to the package that owns them.
  */
 import en from '../lang/en.json';
+import { blackOut, type BlackoutRecord } from './blackout.ts';
+import { censorCard } from './blackout-dom.ts';
+import { clearBlackouts, dropBlackout, installBlackout, saveBlackout } from './blackout-live.ts';
 import { clearHistory, historyKey, readHistory } from './history.ts';
 import { addLocal, dropAllLocal, isLocal, restoreLocal, storage } from './local-message.ts';
 import {
@@ -35,7 +38,7 @@ import {
   updateMarksInvisi,
 } from './routing.ts';
 // Type-only, so no cycle at runtime: the types live in index.ts so its declaration file stands alone.
-import type { InvisiApi, InvisiHost } from './index.ts';
+import type { InvisiApi, InvisiHost, RevealOptions } from './index.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- Foundry ships no types; this file is the boundary. */
 declare const game: any;
@@ -95,13 +98,14 @@ export function startInvisiRolls(host: InvisiHost): InvisiApi {
 
   /** Before the chat log first renders: put this GM's stored Invisi cards back in place. */
   Hooks.once('setup', () => {
+    installBlackout(flagScope, () => t('BlackedOut'));
     if (game.user.isGM) restoreLocal(flagScope);
   });
 
   Hooks.once('ready', () => {
     game.socket.on(socket, (payload: unknown) => {
       if (!game.user.isGM || !isPayload(payload)) return;
-      if (payload.type === 'reveal') void dropRevealed(payload.id);
+      if (payload.type === 'reveal') void dropRevealed(payload);
       else void receive(payload.message);
     });
   });
@@ -222,8 +226,11 @@ export function startInvisiRolls(host: InvisiHost): InvisiApi {
   /**
    * Post an Invisi card to everyone as an ordinary public message, then drop this GM's local copy and
    * tell the other GMs to drop theirs, so nobody is left holding the card twice.
+   *
+   * Whatever the card shows as GM-only is blacked out: it is left out of the public message, and the
+   * GMs keep it in their browsers to read on hover. `full` posts everything instead.
    */
-  async function reveal(message: any): Promise<void> {
+  async function reveal(message: any, { full = false, card }: RevealOptions = {}): Promise<void> {
     const check = revealCheck({
       isGM: game.user.isGM,
       local: isLocal(message),
@@ -236,9 +243,26 @@ export function startInvisiRolls(host: InvisiHost): InvisiApi {
 
     revealing.add(message.id);
     try {
-      const created = await CONFIG.ChatMessage.documentClass.create(revealSource(message.toObject(), flagScope), {
-        messageMode: 'public',
-      });
+      const source = revealSource(message.toObject(), flagScope);
+      const cut = full
+        ? null
+        : blackOut(source, censorCard(card ?? (await message.renderHTML()), source), {
+            id: foundry.utils.randomID(),
+            systemId: game.system.id,
+            flagScope,
+            authorName: game.users.get(source['author'])?.name ?? game.user.name,
+          });
+      // Saved before the message exists, because this client draws it the moment it does.
+      if (cut) saveBlackout(cut.record);
+      let created: unknown;
+      try {
+        created = await CONFIG.ChatMessage.documentClass.create(cut?.message ?? source, {
+          messageMode: 'public',
+          keepId: cut !== null,
+        });
+      } finally {
+        if (cut && !revealPosted(created)) dropBlackout(cut.record._id);
+      }
       // Nothing posted (a module's preCreate hook cancelled it): keep the card, it is the only copy.
       if (!revealPosted(created)) {
         console.warn(`${MODULE_ID} | the reveal was cancelled before it reached the server; the card is kept`, message);
@@ -246,7 +270,9 @@ export function startInvisiRolls(host: InvisiHost): InvisiApi {
         return;
       }
       const others = gmRecipients(game.users, game.user.id);
-      if (others.length > 0) game.socket.emit(socket, makeRevealPayload(message.id), { recipients: others });
+      if (others.length > 0) {
+        game.socket.emit(socket, makeRevealPayload(message.id, cut?.record), { recipients: others });
+      }
       await message.delete();
     } catch (err) {
       console.error(`${MODULE_ID} | could not reveal an Invisi card; the card is kept`, err, message);
@@ -257,9 +283,14 @@ export function startInvisiRolls(host: InvisiHost): InvisiApi {
   }
 
   /** Another GM revealed a card: drop this GM's local copy of it, if there is one. */
-  async function dropRevealed(id: string): Promise<void> {
+  async function dropRevealed({ id, blackout }: { id: string; blackout?: BlackoutRecord }): Promise<void> {
     const message = game.messages.get(id);
     if (message && isLocal(message)) await message.delete();
+    if (!blackout) return;
+    saveBlackout(blackout);
+    // The public card may have been drawn before this arrived: draw it again with the hidden parts.
+    const revealed = game.messages.get(blackout._id);
+    if (revealed) await ui.chat.updateMessage(revealed);
   }
 
   function clear(): void {
@@ -287,27 +318,36 @@ export function startInvisiRolls(host: InvisiHost): InvisiApi {
     badge.className = 'invisi-roll-badge';
     badge.innerHTML = `<i class="fa-solid fa-ghost"></i> ${t('Badge')}`;
     if (game.user.isGM) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'invisi-roll-reveal';
-      button.dataset['tooltip'] = t('RevealHint');
-      button.innerHTML = `<i class="fa-solid fa-eye"></i> ${t('Reveal')}`;
-      button.addEventListener('click', (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        button.disabled = true;
-        void reveal(message).finally(() => {
-          button.disabled = false;
+      const revealButton = (full: boolean): HTMLButtonElement => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = full ? 'invisi-roll-reveal invisi-roll-reveal-full' : 'invisi-roll-reveal';
+        button.dataset['tooltip'] = t(full ? 'RevealAllHint' : 'RevealHint');
+        button.innerHTML = full ? t('RevealAll') : `<i class="fa-solid fa-eye"></i> ${t('Reveal')}`;
+        button.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          button.disabled = true;
+          void reveal(message, { full, card: html }).finally(() => {
+            button.disabled = false;
+          });
         });
-      });
-      badge.append(button);
+        return button;
+      };
+      badge.append(revealButton(false), revealButton(true));
     }
     html.querySelector('.message-header')?.after(badge);
   });
 
   /** Clear Chat Log clears Invisi cards too: that is what the GM asked for. */
   Hooks.on('deleteChatMessage', (message: any, options: any) => {
-    if (options?.deleteAll && !isLocal(message) && game.user.isGM) clear();
+    if (isLocal(message) || !game.user.isGM) return;
+    if (options?.deleteAll) {
+      clear();
+      clearBlackouts();
+    } else if (message._source.flags?.[flagScope]?.blackout === true) {
+      dropBlackout(message.id);
+    }
   });
 
   /** `/invisi clear` removes this browser's Invisi cards. Never reaches the server. */
